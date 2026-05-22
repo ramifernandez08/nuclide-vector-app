@@ -25,11 +25,13 @@ for pkg in ("streamlit", "altair", "plotly", "pandas", "numpy"):
     except Exception:
         pass
 
-# La app la corre `run_app.py`, pero `streamlit_app.py` y `app/` deben viajar
-# como datas para que `streamlit run` los encuentre dentro del bundle.
+# La app la corre `run_app.py`, pero `streamlit_app.py`, `app/` y la config
+# `.streamlit/` deben viajar como datas para que `streamlit run` los encuentre
+# dentro del bundle.
 datas += [
     ("streamlit_app.py", "."),
     ("app", "app"),
+    (".streamlit", ".streamlit"),
 ]
 
 block_cipher = None
@@ -74,7 +76,7 @@ exe = EXE(
     strip=False,
     upx=False,
     runtime_tmpdir=None,
-    console=True,           # consola para logs — el user ve si algo falla
+    console=False,          # SIN ventana negra — modo windowed nativo
     icon=None,
     disable_windowed_traceback=False,
 )

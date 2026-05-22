@@ -49,6 +49,39 @@ st.set_page_config(
     page_icon="⚛️",
     layout="wide",
     initial_sidebar_state="expanded",
+    menu_items={
+        "About": "Nuclide Vector — Port portable de `Auswertung_NV_PSI_West.m` (F. A. Geser, PSI/OFLD-U06).",
+        "Get help": None,
+        "Report a bug": None,
+    },
+)
+
+# Hide cloud-oriented chrome (Deploy button, running/connecting status, header
+# menu, footer "Made with Streamlit"). Necesario para que el .exe portable se
+# vea como una app nativa y no como un dashboard de Streamlit Cloud.
+st.markdown(
+    """
+    <style>
+        /* Deploy button (top-right) */
+        .stDeployButton { display: none !important; }
+        button[data-testid="stBaseButton-header"] { display: none !important; }
+
+        /* Running/Connecting status indicator (top-right, justo a la izquierda del Deploy) */
+        [data-testid="stStatusWidget"] { display: none !important; }
+
+        /* Header bar entero (también esconde el hamburguesa que toolbarMode=viewer ya minimiza) */
+        header[data-testid="stHeader"] { background: transparent !important; }
+        header[data-testid="stHeader"] [data-testid="stToolbar"] { display: none !important; }
+
+        /* Footer "Made with Streamlit" + watermark */
+        footer { visibility: hidden !important; }
+        [data-testid="stDecoration"] { display: none !important; }
+
+        /* Bordes / paddings más ajustados para look nativo */
+        .block-container { padding-top: 1.5rem !important; }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 

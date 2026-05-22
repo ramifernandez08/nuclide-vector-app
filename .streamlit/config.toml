@@ -1,0 +1,28 @@
+# Streamlit config — Nuclide Vector App
+# Configuración para distribución portable (sin elementos de UI cloud-oriented).
+
+[client]
+# Oculta el menú hamburguesa con "Settings", "About", etc.
+toolbarMode = "viewer"
+# Errores se muestran limpios, sin stack-trace al usuario final
+showErrorDetails = false
+showSidebarNavigation = false
+
+[server]
+# El .exe abre el browser y arranca el server local — no headless en modo dev,
+# pero el wrapper run_app.py lo fuerza a headless=true.
+runOnSave = false
+fileWatcherType = "none"
+# Aumentamos límite de upload para CSVs grandes (default 200 MB es suficiente)
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1f77b4"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f7f7f9"
+textColor = "#0f172a"
+font = "sans serif"
