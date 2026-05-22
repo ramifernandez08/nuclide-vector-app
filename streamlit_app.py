@@ -45,12 +45,12 @@ log = logging.getLogger("nuclide_vector_app")
 
 
 st.set_page_config(
-    page_title="Nuclide Vector — PSI West",
+    page_title="Nuclide Vector",
     page_icon="⚛️",
     layout="wide",
     initial_sidebar_state="expanded",
     menu_items={
-        "About": "Nuclide Vector — Port portable de `Auswertung_NV_PSI_West.m` (F. A. Geser, PSI/OFLD-U06).",
+        "About": "Nuclide Vector — Calculadora portable del vector de nucleidos para placas irradiadas.",
         "Get help": None,
         "Report a bug": None,
     },
@@ -88,7 +88,7 @@ st.markdown(
 # ---------- Sidebar: inputs ----------
 with st.sidebar:
     st.title("⚛️ Nuclide Vector")
-    st.caption("Port portable de `Auswertung_NV_PSI_West.m`")
+    st.caption("Calculadora del vector de nucleidos")
 
     st.divider()
     st.subheader("1. Base de datos de nucleidos")
@@ -460,7 +460,6 @@ with tab_diag:
 # Footer
 st.divider()
 st.caption(
-    "Implementación basada en `Auswertung_NV_PSI_West.m` — F. A. Geser, PSI/OFLD-U06. "
-    "Cualquier discrepancia numérica vs el script MATLAB original es un bug; "
-    "reportar con CSVs de input + output de referencia."
+    "Cualquier discrepancia numérica respecto al script MATLAB de origen es un "
+    "bug; reportar con CSVs de input + output de referencia."
 )

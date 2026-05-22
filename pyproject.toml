@@ -1,7 +1,7 @@
 [project]
 name = "nuclide-vector-app"
 version = "0.1.0"
-description = "Nuclide Vector calculator (Python port of Auswertung_NV_PSI_West.m). Portable Streamlit app + .exe."
+description = "Nuclide Vector calculator — portable Streamlit app + standalone .exe."
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "streamlit>=1.30,<2.0",

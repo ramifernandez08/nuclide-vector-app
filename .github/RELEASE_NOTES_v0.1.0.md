@@ -1,6 +1,6 @@
 ## Nuclide Vector App — Initial portable release
 
-Port portable a Python del script MATLAB `Auswertung_NV_PSI_West.m` (F. A. Geser, PSI/OFLD-U06). Calcula el **vector de nucleidos** para placas irradiadas en el PSI West del HIPA aplicando la regla del 10% (ENSI B04) sobre la muestra envolvente.
+Calculadora portable en Python del **vector de nucleidos** para placas metálicas irradiadas. Aplica la regla del 10% sobre la muestra envolvente (la de mayor figura de mérito `KU`) año por año, corrigiendo decaimiento radiactivo y propagando incertidumbres. Implementación a partir de un script MATLAB de origen.
 
 ### Cómo usar
 
@@ -16,10 +16,10 @@ Port portable a Python del script MATLAB `Auswertung_NV_PSI_West.m` (F. A. Geser
 
 - Lee CSVs con auto-detección de separador (`,`/`;`/tab), decimal (`.`/`,`), encoding (UTF-8/cp1252/Latin-1), fechas (ISO, alemán DD.MM.YYYY, Excel serial).
 - Cálculo vectorizado completo del decaimiento radiactivo + propagación de incertidumbre (k=1) sobre vida media, masa y actividad.
-- Aplica la regla del 10% (ENSI B04) sobre la muestra envolvente (max KU) año por año.
+- Aplica la regla del 10% sobre la muestra envolvente (max KU) año por año.
 - UI con 6 tabs: KU vs tiempo, Resultado, Evolución temporal, Actividad At, Regla del 10%, Diagnóstico.
 - Visualizaciones interactivas (Plotly) del output: stacked area de la composición del NV, líneas con bandas de incertidumbre por nucleido, barras por año puntual.
-- Acepta el formato MATLAB del .m original (`Anteil-Summenregel`, `Anteil-NV`) tanto para lectura como para escritura del CSV resultado.
+- Acepta el formato MATLAB del script de origen (`Anteil-Summenregel`, `Anteil-NV`) tanto para lectura como para escritura del CSV resultado.
 
 ### Compilar desde fuente
 
@@ -45,7 +45,7 @@ Si el `.exe` no arranca, el log está en `%TEMP%\NuclideVectorApp.log`.
 
 ### Algoritmo
 
-Basado en `Auswertung_NV_PSI_West.m` — F. A. Geser, Paul Scherrer Institut. Implementación bit-exact (a la espera de validación con sample + output MATLAB del mismo run). Ver [docs/algorithm.md](https://github.com/ramifernandez08/nuclide-vector-app/blob/main/docs/algorithm.md) para las fórmulas LaTeX.
+Implementación bit-exact a partir del script MATLAB de origen (a la espera de validación con sample + output MATLAB del mismo run). Ver [docs/algorithm.md](https://github.com/ramifernandez08/nuclide-vector-app/blob/main/docs/algorithm.md) para las fórmulas LaTeX.
 
 ---
 

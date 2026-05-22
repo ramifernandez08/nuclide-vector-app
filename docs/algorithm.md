@@ -1,7 +1,7 @@
 # Algoritmo — Cálculo del Nuclide Vector
 
-Port de `Auswertung_NV_PSI_West.m` (F. A. Geser, PSI/OFLD-U06, HIPA).
-Las referencias de líneas son al script MATLAB original.
+Implementación vectorizada en Python del algoritmo de cálculo del vector
+de nucleidos. Las referencias de líneas son al script MATLAB de origen.
 
 ## Notación
 

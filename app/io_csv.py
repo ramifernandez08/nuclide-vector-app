@@ -1,9 +1,9 @@
 """Parser CSV flexible — auto-detecta separador, decimal, encoding, formato de fechas.
 
-El script MATLAB original (Auswertung_NV_PSI_West.m) usa `readtable` con defaults
-no especificados — la app debe ser tolerante a inputs con separador `,` o `;`,
-decimal `.` o `,`, encoding UTF-8 / Latin-1 / Windows-1252, fechas en formato
-Excel serial / ISO / alemán (DD.MM.YYYY)."""
+El script MATLAB de origen usa `readtable` con defaults no especificados — la
+app debe ser tolerante a inputs con separador `,` o `;`, decimal `.` o `,`,
+encoding UTF-8 / Latin-1 / Windows-1252, fechas en formato Excel serial / ISO
+/ alemán (DD.MM.YYYY)."""
 from __future__ import annotations
 
 import csv
@@ -68,7 +68,7 @@ def _detect_decimal(text: str, sep: str) -> str:
     Cuando el separador es `,`, el decimal siempre es `.` (no puede ambiguar).
     En otros casos (`;`, `\\t`, `|`), buscamos cuál de los dos formatos
     `\\d+\\.\\d+` vs `\\d+,\\d+` aparece más en el texto. Esto cubre tanto
-    locale alemán (`;` + `,`) como el caso de B_Kupfer.csv (`;` + `.`).
+    locale alemán (`;` + `,`) como el caso de un CSV con `;` + decimal `.`.
     """
     if sep == ",":
         return "."

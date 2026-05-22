@@ -33,7 +33,7 @@ FIXTURES = Path(__file__).parent / "fixtures"
 def real_db() -> NuclideDB:
     p = FIXTURES / "Nuklide_LNC.csv"
     if not p.exists():
-        pytest.skip("Nuklide_LNC.csv del PSI no presente (no se commitea — dato sensible)")
+        pytest.skip("Nuklide_LNC.csv no presente (no se commitea — dato sensible)")
     return read_nuclide_db(p)
 
 

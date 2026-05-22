@@ -1,9 +1,10 @@
 # Nuclide Vector App
 
-Port portable a Python del script MATLAB `Auswertung_NV_PSI_West.m` (F. A.
-Geser, PSI/OFLD-U06). Calcula el **vector de nucleidos** para placas
-irradiadas en el PSI West del HIPA aplicando la regla del 10% (ENSI B04)
-sobre la muestra envolvente.
+Calculadora portable en Python del **vector de nucleidos** para placas
+metálicas irradiadas. Aplica la regla del 10% sobre la muestra envolvente
+(la de mayor figura de mérito `KU`) año por año, corrigiendo decaimiento
+radiactivo y propagando incertidumbres. Implementación a partir de un
+script MATLAB de origen.
 
 ## ¿Qué hace?
 
@@ -123,10 +124,9 @@ Tests cubren:
 ## Algoritmo — detalles
 
 Ver [`docs/algorithm.md`](docs/algorithm.md) para las fórmulas LaTeX y la
-correspondencia línea-a-línea con el `.m` original.
+correspondencia línea-a-línea con el script MATLAB de origen.
 
 ## Licencia
 
-Algoritmo basado en `Auswertung_NV_PSI_West.m` — Federico A. Geser, Paul
-Scherrer Institut. Port a Python para uso interno del proyecto. Usar bajo
-los mismos términos del original.
+Implementación a partir de un script MATLAB de origen. Port a Python para
+uso interno del proyecto.

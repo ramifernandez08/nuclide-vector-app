@@ -1,6 +1,6 @@
-"""Núcleo numérico del Nuclide Vector — port vectorizado de Auswertung_NV_PSI_West.m.
+"""Núcleo numérico del Nuclide Vector — implementación vectorizada en Python.
 
-Referencias de líneas en docstrings apuntan al script MATLAB original.
+Referencias de líneas en docstrings apuntan al script MATLAB de origen.
 Convenciones:
   - t: vector de tiempo (años), shape (T+1,) — incluye t=0
   - At: actividad específica proyectada [Bq/g], shape (T+1, n)

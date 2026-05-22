@@ -16,7 +16,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Datos reales del PSI — no se publican en el repo (sensibles).
+# Datos reales — no se publican en el repo (sensibles).
 # Los tests que los necesitan se skipean automáticamente si no están presentes.
 tests/fixtures/Nuklide_LNC.csv
 tests/fixtures/B_Kupfer.csv

@@ -42,7 +42,7 @@ class NuclideDB:
 class Sample:
     """Una muestra (un CSV → un Sample). Líneas 84-92 del .m.
 
-    Convención de fechas confirmada con `B_Kupfer.csv` (PSI):
+    Convención de fechas confirmada con muestras reales:
       - col 2 del CSV = `Datum Entnahme` = fecha de EXTRACCIÓN (más temprana)
       - col 3 del CSV = `Datum Messung`  = fecha de MEDICIÓN   (más tardía)
     `delta_years` = (medición − extracción) / 365.25 > 0.
