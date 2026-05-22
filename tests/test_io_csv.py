@@ -78,6 +78,10 @@ class TestEncodingDetection:
 
 
 class TestReadNuclideDB:
+    @pytest.mark.skipif(
+        not (FIXTURES / "Nuklide_LNC.csv").exists(),
+        reason="Nuklide_LNC.csv del PSI no presente (no se commitea — dato sensible)",
+    )
     def test_real_psi_file(self) -> None:
         db = read_nuclide_db(FIXTURES / "Nuklide_LNC.csv")
         assert len(db.names) > 50, "Esperamos >50 nucleidos en la DB real"

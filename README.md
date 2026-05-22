@@ -29,13 +29,14 @@ sobre la muestra envolvente.
 
 ### Opción A — Distribución portable (`.exe`)
 
-1. Descomprimí el ZIP que te pasaron.
-2. Doble-click `NuclideVectorApp.exe`.
-3. Se abre el browser en `http://localhost:8501` (puerto auto-detectado).
-4. Cargá los CSVs, ajustá parámetros, presioná **Calcular**, descargá el CSV.
+1. Descargá `NuclideVectorApp.exe` (un solo archivo, ~200 MB).
+2. Doble-click.
+3. Esperá 8-15 segundos la primera vez (se autoextrae a `%TEMP%`).
+4. El browser default abre solo en `http://localhost:8501`.
+5. Cargá los CSVs, ajustá parámetros, presioná **Calcular**, descargá el CSV.
 
-No requiere tener Python instalado. La carpeta `NuclideVectorApp/` pesa
-~200 MB.
+**No requiere** tener Python ni nada más instalado. Es portable: copialo a
+una USB, OneDrive o mandalo por mail.
 
 ### Opción B — Dev (requiere Python 3.11 + `uv`)
 
@@ -50,13 +51,17 @@ Abre `http://localhost:8501`.
 
 ### Opción C — Generar el `.exe` desde fuente
 
+**Modo fácil (doble-click):**
+1. Asegurate de tener [uv](https://docs.astral.sh/uv/getting-started/installation/) instalado (`winget install --id=astral-sh.uv`).
+2. Doble-click `build.bat` en la raíz del proyecto.
+3. Espera 5-10 minutos (la primera vez baja ~200 MB de deps).
+4. Output: `dist\NuclideVectorApp.exe` — un solo archivo listo para distribuir.
+
+**Modo PowerShell (equivalente):**
 ```powershell
 uv sync --dev
 .\build_exe.ps1
 ```
-
-Output en `dist\NuclideVectorApp\NuclideVectorApp.exe`. Comprimí esa
-carpeta a ZIP para distribuir.
 
 ## Estructura de los CSV de entrada
 

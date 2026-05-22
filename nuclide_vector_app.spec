@@ -1,6 +1,11 @@
-# PyInstaller spec — Nuclide Vector App
-# Build: uv run pyinstaller nuclide_vector_app.spec --clean --noconfirm
-# Output: dist/NuclideVectorApp/NuclideVectorApp.exe (modo --onedir)
+# PyInstaller spec — Nuclide Vector App (modo --onefile)
+# Build:  uv run pyinstaller nuclide_vector_app.spec --clean --noconfirm
+# Output: dist/NuclideVectorApp.exe  (un solo archivo, ~150-250 MB)
+#
+# Trade-off vs --onedir:
+#   + Distribución: 1 solo archivo, doble-click y listo
+#   - Arranque más lento la primera vez (8-15s extrayendo a %TEMP%)
+#   - Antivirus puede flagueá heurísticamente (firma necesitaría code-signing)
 
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import (
@@ -9,7 +14,6 @@ from PyInstaller.utils.hooks import (
     copy_metadata,
 )
 
-# Streamlit precisa que ciertos paquetes lleven metadata + datos completos.
 hidden_imports = []
 datas = []
 
@@ -21,8 +25,8 @@ for pkg in ("streamlit", "altair", "plotly", "pandas", "numpy"):
     except Exception:
         pass
 
-# La app la corre `run_app.py`, pero `streamlit_app.py` debe viajar como data
-# para que `streamlit run` lo encuentre en runtime.
+# La app la corre `run_app.py`, pero `streamlit_app.py` y `app/` deben viajar
+# como datas para que `streamlit run` los encuentre dentro del bundle.
 datas += [
     ("streamlit_app.py", "."),
     ("app", "app"),
@@ -55,28 +59,22 @@ a = Analysis(
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
+# --onefile: incluimos binarios, zipfiles y datas DIRECTAMENTE en el EXE.
+# No hay COLLECT — un solo archivo final.
 exe = EXE(
     pyz,
     a.scripts,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
     [],
-    exclude_binaries=True,
     name="NuclideVectorApp",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=False,
-    console=True,            # mantenemos consola para logs — el user puede ver si algo falla
+    runtime_tmpdir=None,
+    console=True,           # consola para logs — el user ve si algo falla
     icon=None,
     disable_windowed_traceback=False,
-)
-
-coll = COLLECT(
-    exe,
-    a.binaries,
-    a.zipfiles,
-    a.datas,
-    strip=False,
-    upx=False,
-    upx_exclude=[],
-    name="NuclideVectorApp",
 )
